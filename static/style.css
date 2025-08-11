@@ -1,0 +1,294 @@
+/* General styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #f0f2f5;
+}
+
+/* Header - Sticky and Fixed */
+header {
+    background-color: #ff0101;
+    color: white;
+    padding: 1rem;
+    position: fixed; /* Sticky effect */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-links {
+    list-style-type: none;
+    display: flex; /* Flex for desktop */
+    transition: all 0.3s ease;
+}
+
+.nav-links li {
+    margin: 0 1rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #ffdf00;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: #ffdf00;
+    bottom: -5px;
+    left: 0;
+    transition: width 0.3s ease-in-out;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Menu Toggle (for mobile responsiveness) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 3px 0;
+}
+
+/* Mobile Sliding Navbar */
+.nav-links-mobile {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -250px; /* Offscreen initially */
+    width: 250px;
+    height: 100vh;
+    background-color: #333;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.3s ease; /* Smooth sliding effect */
+    z-index: 999; /* Ensure it's on top */
+}
+
+.nav-links-mobile.active {
+    right: 0; /* Slide into view */
+}
+
+.nav-links-mobile li {
+    margin: 15px 0;
+}
+
+/* Home Section with Cover Photo and Profile Picture */
+#home {
+    position: relative;
+    background-color: white;
+    text-align: center;
+    padding-bottom: 2rem;
+    margin-top: 70px; /* For space below fixed navbar */
+}
+
+#home .cover-photo {
+    width: 100%;
+    height: 300px;
+    background: url('../static/background.jpg') no-repeat center center/cover;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#home .profile-picture {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid white;
+    background: url('../static/IMG-20220507-WA0004.jpg') no-repeat center center/cover;
+}
+
+.home-content {
+    margin-top: 80px;
+    padding: 1rem;
+}
+
+.home-content h1 {
+    font-size: 2.5rem;
+    color: #333;
+}
+
+.home-content p {
+    font-size: 1.2rem;
+    color: #555;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background-color: #4267b2;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 1rem;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #365899;
+}
+
+/* About Section */
+#about {
+    padding: 2rem;
+    background-color: white;
+    margin: 2rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Projects Section */
+#projects {
+    padding: 2rem;
+    background-color: white;
+    margin: 2rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Contact Section */
+#contact {
+    padding: 2rem;
+    background-color: white;
+    margin: 2rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Multimedia Section */
+#multimedia {
+    padding: 20px;
+    background-color: #e38d8d;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.image-gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.image-gallery img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.image-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Hide desktop nav and show mobile toggle */
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Mobile specific styles */
+    .nav-links-mobile {
+        display: flex;
+    }
+
+    /* Ensure sections respect the fixed navbar height */
+    #home {
+        margin-top: 70px;
+    }
+}
+
+/* Mobile Navigation Links (Hidden by default) */
+.nav-links-mobile {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: -100%; /* Initially offscreen */
+    width: 250px;
+    height: 100vh;
+    background-color: #4b4dda;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.8s ease; /* Smooth sliding */
+    z-index: 999;
+}
+
+.nav-links-mobile.active {
+    right: 0; /* Slide in when active */
+}
+
+.nav-links-mobile li {
+    margin: 15px 0;
+}
+
+.nav-links-mobile a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: color 0.5s ease;
+}
+
+.nav-links-mobile a:hover {
+    color: #ffdf00; /* Hover effect */
+}
+
+/* Ensure the hamburger menu appears in mobile view */
+@media (max-width: 768px) {
+    .nav-links-mobile {
+        display: flex; /* Display flex in mobile */
+    }
+}
